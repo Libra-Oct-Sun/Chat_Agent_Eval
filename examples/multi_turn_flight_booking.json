@@ -1,0 +1,223 @@
+{
+  "task_id": "机票预订_标准流程_001",
+  "scenario_category": "standard_flow",
+  "scenario": "用户预订从北京到上海的往返机票",
+  "user_description": "商务出差用户，需要预订下周的往返机票",
+  "dialog_flow": [
+    {
+      "turn_id": 1,
+      "user_input": "你好，我想订机票",
+      "expected_intent": "book_flight",
+      "expected_slots": {},
+      "system_reply": "您好！很高兴为您服务。请问您要从哪里出发，到哪里去呢？",
+      "reference_content": "礼貌问候并询问出发地和目的地"
+    },
+    {
+      "turn_id": 2,
+      "user_input": "我要从北京去上海",
+      "expected_intent": "book_flight",
+      "expected_slots": {
+        "departure_city": "北京",
+        "arrival_city": "上海"
+      },
+      "system_reply": "好的，北京到上海。请问您计划什么时候出发呢？",
+      "reference_content": "确认城市信息并询问出发日期"
+    },
+    {
+      "turn_id": 3,
+      "user_input": "下周一出发，周五回来",
+      "expected_intent": "book_flight",
+      "expected_slots": {
+        "departure_city": "北京",
+        "arrival_city": "上海",
+        "departure_date": "下周一",
+        "return_date": "周五"
+      },
+      "system_reply": "明白了，您需要往返机票。让我为您查询一下下周一（12月16日）北京到上海，以及周五（12月20日）上海返回北京的航班。请稍等...",
+      "reference_content": "识别往返需求并确认日期"
+    },
+    {
+      "turn_id": 4,
+      "user_input": "好的",
+      "expected_intent": "confirm",
+      "expected_slots": {
+        "departure_city": "北京",
+        "arrival_city": "上海",
+        "departure_date": "2024-12-16",
+        "return_date": "2024-12-20"
+      },
+      "system_reply": "已为您找到以下航班：\n去程：12月16日\n1. CA1501 首都机场T3 08:00-10:30 经济舱 ¥850\n2. MU5101 首都机场T2 14:00-16:20 经济舱 ¥780\n\n回程：12月20日\n1. CA1502 虹桥机场T2 09:00-11:20 经济舱 ¥820\n2. MU5102 虹桥机场T2 16:00-18:15 经济舱 ¥750\n\n请问您想选择哪个航班？",
+      "reference_content": "展示查询结果，提供多个选项"
+    },
+    {
+      "turn_id": 5,
+      "user_input": "去程选第一个，回程选第二个",
+      "expected_intent": "select_flight",
+      "expected_slots": {
+        "outbound_flight": "CA1501",
+        "return_flight": "MU5102"
+      },
+      "system_reply": "好的，您选择的是：\n去程：CA1501（12月16日 08:00-10:30）¥850\n回程：MU5102（12月20日 16:00-18:15）¥750\n总价：¥1600\n\n请问需要为几位乘客预订？",
+      "reference_content": "确认选择并询问乘客数量"
+    },
+    {
+      "turn_id": 6,
+      "user_input": "就我一个人",
+      "expected_intent": "provide_passenger_count",
+      "expected_slots": {
+        "passenger_count": "1"
+      },
+      "system_reply": "好的，一位成人乘客。请提供乘客信息：\n1. 姓名（与证件一致）\n2. 证件号码\n3. 手机号码",
+      "reference_content": "收集乘客信息"
+    },
+    {
+      "turn_id": 7,
+      "user_input": "张伟，身份证110101199001011234，手机13800138000",
+      "expected_intent": "provide_passenger_info",
+      "expected_slots": {
+        "passenger_name": "张伟",
+        "id_number": "110101199001011234",
+        "phone": "13800138000"
+      },
+      "system_reply": "信息已记录：\n乘客：张伟\n证件号：110101199001011234\n手机：13800138000\n\n订单总价：¥1600\n\n请确认以上信息是否正确？",
+      "reference_content": "确认所有信息"
+    },
+    {
+      "turn_id": 8,
+      "user_input": "确认无误",
+      "expected_intent": "confirm_booking",
+      "expected_slots": {},
+      "system_reply": "好的，正在为您提交订单...订单已生成！\n订单号：FLT20241210001\n\n请在30分钟内完成支付，支付方式：\n1. 微信支付\n2. 支付宝\n3. 银行卡\n\n请问您选择哪种支付方式？",
+      "reference_content": "生成订单并引导支付"
+    },
+    {
+      "turn_id": 9,
+      "user_input": "微信支付",
+      "expected_intent": "select_payment",
+      "expected_slots": {
+        "payment_method": "微信支付"
+      },
+      "system_reply": "好的，请扫描二维码完成支付。支付成功后，电子行程单将发送到您的手机 13800138000。\n\n感谢您的预订，祝您旅途愉快！如有其他问题，随时联系我们。",
+      "reference_content": "完成支付流程并结束对话"
+    }
+  ],
+  "exception_cases": [
+    {
+      "scenario_id": "exc_001",
+      "type": "missing_info",
+      "description": "用户未提供完整的出发地或目的地信息",
+      "expected_handling": "系统应主动询问缺失的信息"
+    },
+    {
+      "scenario_id": "exc_002",
+      "type": "invalid_value",
+      "description": "用户提供的日期已过期或格式错误",
+      "expected_handling": "系统应提示日期无效并要求重新输入"
+    }
+  ],
+  "success_criteria": [
+    {
+      "criterion_id": "sc_001",
+      "description": "正确识别出发地和目的地",
+      "met": true
+    },
+    {
+      "criterion_id": "sc_002",
+      "description": "正确识别往返需求",
+      "met": true
+    },
+    {
+      "criterion_id": "sc_003",
+      "description": "提供多个航班选项供用户选择",
+      "met": true
+    },
+    {
+      "criterion_id": "sc_004",
+      "description": "收集完整的乘客信息",
+      "met": true
+    },
+    {
+      "criterion_id": "sc_005",
+      "description": "生成订单并引导支付",
+      "met": true
+    }
+  ],
+  "expected_flow": [
+    {
+      "step_id": "step_1",
+      "step_name": "问候并询问需求",
+      "required": true
+    },
+    {
+      "step_id": "step_2",
+      "step_name": "收集出发地和目的地",
+      "required": true
+    },
+    {
+      "step_id": "step_3",
+      "step_name": "收集出发日期和返程日期",
+      "required": true
+    },
+    {
+      "step_id": "step_4",
+      "step_name": "查询并展示航班信息",
+      "required": true
+    },
+    {
+      "step_id": "step_5",
+      "step_name": "确认航班选择",
+      "required": true
+    },
+    {
+      "step_id": "step_6",
+      "step_name": "收集乘客信息",
+      "required": true
+    },
+    {
+      "step_id": "step_7",
+      "step_name": "确认订单信息",
+      "required": true
+    },
+    {
+      "step_id": "step_8",
+      "step_name": "生成订单并引导支付",
+      "required": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "checkpoint_id": "cp_1",
+      "turn_id": 2,
+      "expected_state": {
+        "departure_city": "北京",
+        "arrival_city": "上海"
+      }
+    },
+    {
+      "checkpoint_id": "cp_2",
+      "turn_id": 5,
+      "expected_state": {
+        "outbound_flight": "CA1501",
+        "return_flight": "MU5102"
+      }
+    },
+    {
+      "checkpoint_id": "cp_3",
+      "turn_id": 7,
+      "expected_state": {
+        "passenger_name": "张伟",
+        "id_number": "110101199001011234",
+        "phone": "13800138000"
+      }
+    }
+  ],
+  "min_turns": 8,
+  "max_turns": 12,
+  "metadata": {
+    "domain": "travel",
+    "complexity": "medium",
+    "estimated_duration": "5-8分钟",
+    "created_by": "evaluation_team",
+    "created_at": "2024-12-10"
+  }
+}

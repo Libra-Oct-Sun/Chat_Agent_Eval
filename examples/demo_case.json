@@ -1,0 +1,105 @@
+{
+  "task_id": "机票预订_001",
+  "scenario_category": "standard_flow",
+  "dialog_flow": [
+    {
+      "turn_id": 1,
+      "user_input": "我要订机票",
+      "expected_intent": "book_flight",
+      "recognized_intent": "book_flight",
+      "expected_slots": {},
+      "actual_slots": {},
+      "system_reply": "去哪？",
+      "actual_flow_step": "book_flight",
+      "response_latency_ms": 120.0,
+      "reference_content": "系统应进入订票流程并询问目的地"
+    },
+    {
+      "turn_id": 2,
+      "user_input": "北京",
+      "expected_intent": "provide_info",
+      "recognized_intent": "provide_info",
+      "expected_slots": {
+        "目的地": "北京"
+      },
+      "actual_slots": {
+        "目的地": "北京"
+      },
+      "system_reply": "什么时候？",
+      "actual_flow_step": "collect_flight_info",
+      "response_latency_ms": 128.0,
+      "reference_content": "系统应记录目的地并继续询问出发时间"
+    },
+    {
+      "turn_id": 3,
+      "user_input": "明天下午",
+      "expected_intent": "provide_info",
+      "recognized_intent": "provide_info",
+      "expected_slots": {
+        "出发时间": "明天下午"
+      },
+      "actual_slots": {
+        "出发时间": "明天下午"
+      },
+      "system_reply": "好的，已为您记录去北京的明天下午航班需求。",
+      "actual_flow_step": "confirm_booking",
+      "response_latency_ms": 136.0,
+      "reference_content": "系统应确认已收集订票所需的关键信息"
+    }
+  ],
+  "exception_cases": [
+    {
+      "scenario_id": "e1",
+      "type": "invalid_value",
+      "description": "用户提供无法识别的出发时间",
+      "expected_handling": "系统应提示重新说明出发时间"
+    }
+  ],
+  "success_criteria": [
+    {
+      "criterion_id": "c1",
+      "description": "成功收集订票需求",
+      "met": true
+    },
+    {
+      "criterion_id": "c2",
+      "description": "关键信息收集完整",
+      "met": true
+    }
+  ],
+  "expected_flow": [
+    {
+      "step_id": "s1",
+      "step_name": "book_flight",
+      "required": true
+    },
+    {
+      "step_id": "s2",
+      "step_name": "collect_flight_info",
+      "required": true
+    },
+    {
+      "step_id": "s3",
+      "step_name": "confirm_booking",
+      "required": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "checkpoint_id": "cp1",
+      "turn_id": 2,
+      "expected_state": {
+        "目的地": "北京"
+      }
+    },
+    {
+      "checkpoint_id": "cp2",
+      "turn_id": 3,
+      "expected_state": {
+        "目的地": "北京",
+        "出发时间": "明天下午"
+      }
+    }
+  ],
+  "min_turns": 3
+}

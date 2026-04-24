@@ -1,0 +1,59 @@
+{
+  "task_id": "batch_case_a",
+  "scenario_category": "standard_flow",
+  "dialog_flow": [
+    {
+      "turn_id": 1,
+      "user_input": "我要预约空调清洗",
+      "expected_intent": "book_service",
+      "recognized_intent": "book_service",
+      "expected_slots": {},
+      "system_reply": "好的，请提供地址。",
+      "actual_flow_step": "book_service"
+    },
+    {
+      "turn_id": 2,
+      "user_input": "青岛市南区",
+      "expected_intent": "provide_info",
+      "recognized_intent": "provide_info",
+      "expected_slots": {
+        "地址": "青岛市南区"
+      },
+      "actual_slots": {
+        "地址": "青岛市南区"
+      },
+      "system_reply": "已记录地址。",
+      "actual_flow_step": "provide_info"
+    }
+  ],
+  "exception_cases": [],
+  "success_criteria": [
+    {
+      "criterion_id": "c1",
+      "description": "完成预约意图识别",
+      "met": true
+    }
+  ],
+  "expected_flow": [
+    {
+      "step_id": "s1",
+      "step_name": "book_service",
+      "required": true
+    },
+    {
+      "step_id": "s2",
+      "step_name": "provide_info",
+      "required": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "checkpoint_id": "cp1",
+      "turn_id": 2,
+      "expected_state": {
+        "地址": "青岛市南区"
+      }
+    }
+  ],
+  "min_turns": 2
+}

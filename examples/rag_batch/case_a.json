@@ -1,0 +1,12 @@
+{
+  "task_id": "rag_batch_case_a",
+  "question": "中国的首都是哪？",
+  "answer": "中国的首都是北京。",
+  "contexts": [
+    "北京是中华人民共和国的首都。"
+  ],
+  "reference_answer": "中国的首都是北京。",
+  "metadata": {
+    "scenario": "ideal"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "deepseek",
+  "api_base": "https://api.deepseek.com",
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "llm_model": "deepseek-chat",
+  "embedding_model": null,
+  "timeout_seconds": 180,
+  "max_retries": 2,
+  "retry_delay_seconds": 1.0
+}

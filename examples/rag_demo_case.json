@@ -1,0 +1,13 @@
+{
+  "task_id": "rag_case_001",
+  "question": "李白的出生地是哪？",
+  "answer": "李白出生于碎叶城，是唐代诗人。",
+  "contexts": [
+    "李白，唐代诗人，出生于碎叶城（今吉尔吉斯斯坦境内）。"
+  ],
+  "reference_answer": "李白出生于碎叶城（今吉尔吉斯斯坦境内）。",
+  "metadata": {
+    "dataset": "demo",
+    "scenario": "high_quality"
+  }
+}

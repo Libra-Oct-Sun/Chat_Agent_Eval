@@ -1,0 +1,72 @@
+{
+  "name": "完整客服场景-机票预订+政策咨询",
+  "multi_turn_case": {
+    "task_id": "综合场景_001",
+    "scenario_category": "standard_flow",
+    "scenario": "用户在预订机票过程中咨询退改签政策",
+    "dialog_flow": [
+      {
+        "turn_id": 1,
+        "user_input": "我想订机票",
+        "expected_intent": "book_flight",
+        "expected_slots": {}
+      },
+      {
+        "turn_id": 2,
+        "user_input": "从北京到上海，明天出发",
+        "expected_intent": "book_flight",
+        "expected_slots": {
+          "departure_city": "北京",
+          "arrival_city": "上海",
+          "departure_date": "明天"
+        }
+      },
+      {
+        "turn_id": 3,
+        "user_input": "等等，我想先问一下，如果临时有事能退票吗？",
+        "expected_intent": "query_refund_policy",
+        "expected_slots": {}
+      },
+      {
+        "turn_id": 4,
+        "user_input": "好的我知道了，那就订票吧",
+        "expected_intent": "book_flight",
+        "expected_slots": {}
+      }
+    ],
+    "success_criteria": [
+      {
+        "criterion_id": "sc_001",
+        "description": "正确识别预订意图",
+        "met": true
+      },
+      {
+        "criterion_id": "sc_002",
+        "description": "正确处理意图切换（预订->咨询->预订）",
+        "met": true
+      },
+      {
+        "criterion_id": "sc_003",
+        "description": "提供准确的政策信息",
+        "met": true
+      }
+    ]
+  },
+  "rag_case": {
+    "task_id": "rag_refund_001",
+    "question": "机票退票需要收取多少手续费？",
+    "answer": "机票退票手续费根据退票时间不同：起飞前24小时以上收取10%，起飞前2-24小时收取20%，起飞前2小时内收取50%。特价票通常不支持退票。",
+    "contexts": [
+      "根据民航局规定，机票退票手续费标准如下：起飞前24小时以上退票，收取票价的10%作为手续费。",
+      "起飞前2-24小时退票，收取票价的20%作为手续费；起飞前2小时内退票，收取票价的50%作为手续费。",
+      "特价机票、促销机票通常不支持退票，购买时请注意查看具体条款。",
+      "部分航空公司会员可享受更优惠的退票政策，具体以航空公司规定为准。"
+    ]
+  },
+  "metadata": {
+    "scenario_type": "integrated",
+    "complexity": "high",
+    "test_focus": "多轮对话能力 + 知识检索准确性",
+    "expected_duration": "3-5分钟"
+  }
+}

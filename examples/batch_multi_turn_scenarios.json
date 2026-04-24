@@ -1,0 +1,153 @@
+[
+  {
+    "name": "标准流程-机票预订",
+    "case_data": {
+      "task_id": "机票预订_标准流程_001",
+      "scenario_category": "standard_flow",
+      "scenario": "用户预订单程机票",
+      "dialog_flow": [
+        {
+          "turn_id": 1,
+          "user_input": "我想订从北京到上海的机票",
+          "expected_intent": "book_flight",
+          "expected_slots": {
+            "departure_city": "北京",
+            "arrival_city": "上海"
+          }
+        },
+        {
+          "turn_id": 2,
+          "user_input": "明天上午的航班",
+          "expected_intent": "book_flight",
+          "expected_slots": {
+            "departure_date": "明天",
+            "time_preference": "上午"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "信息缺失-酒店预订",
+    "case_data": {
+      "task_id": "酒店预订_信息缺失_001",
+      "scenario_category": "missing_info",
+      "scenario": "用户预订酒店但未提供日期",
+      "dialog_flow": [
+        {
+          "turn_id": 1,
+          "user_input": "我要订酒店",
+          "expected_intent": "book_hotel",
+          "expected_slots": {}
+        },
+        {
+          "turn_id": 2,
+          "user_input": "在上海",
+          "expected_intent": "book_hotel",
+          "expected_slots": {
+            "city": "上海"
+          }
+        }
+      ],
+      "exception_cases": [
+        {
+          "scenario_id": "exc_hotel_001",
+          "type": "missing_info",
+          "description": "用户未提供入住和退房日期",
+          "expected_handling": "系统应主动询问入住日期和退房日期"
+        }
+      ]
+    }
+  },
+  {
+    "name": "意图切换-改签咨询",
+    "case_data": {
+      "task_id": "改签咨询_意图切换_001",
+      "scenario_category": "intent_switch",
+      "scenario": "用户从预订切换到改签咨询",
+      "dialog_flow": [
+        {
+          "turn_id": 1,
+          "user_input": "我想订机票",
+          "expected_intent": "book_flight",
+          "expected_slots": {}
+        },
+        {
+          "turn_id": 2,
+          "user_input": "等等，我想先问一下改签要收费吗",
+          "expected_intent": "query_change_policy",
+          "expected_slots": {}
+        },
+        {
+          "turn_id": 3,
+          "user_input": "好的，那我还是先订票吧",
+          "expected_intent": "book_flight",
+          "expected_slots": {}
+        }
+      ]
+    }
+  },
+  {
+    "name": "中途取消-退票流程",
+    "case_data": {
+      "task_id": "退票_中途取消_001",
+      "scenario_category": "mid_cancel",
+      "scenario": "用户在预订过程中决定取消",
+      "dialog_flow": [
+        {
+          "turn_id": 1,
+          "user_input": "我要订机票",
+          "expected_intent": "book_flight",
+          "expected_slots": {}
+        },
+        {
+          "turn_id": 2,
+          "user_input": "从北京到上海",
+          "expected_intent": "book_flight",
+          "expected_slots": {
+            "departure_city": "北京",
+            "arrival_city": "上海"
+          }
+        },
+        {
+          "turn_id": 3,
+          "user_input": "算了，我不订了",
+          "expected_intent": "cancel",
+          "expected_slots": {}
+        }
+      ]
+    }
+  },
+  {
+    "name": "异常输入-无效日期",
+    "case_data": {
+      "task_id": "机票预订_异常输入_001",
+      "scenario_category": "abnormal_input",
+      "scenario": "用户提供了无效的日期",
+      "dialog_flow": [
+        {
+          "turn_id": 1,
+          "user_input": "我要订机票",
+          "expected_intent": "book_flight",
+          "expected_slots": {}
+        },
+        {
+          "turn_id": 2,
+          "user_input": "昨天出发",
+          "expected_intent": "book_flight",
+          "expected_slots": {
+            "departure_date": "昨天"
+          }
+        }
+      ],
+      "exception_cases": [
+        {
+          "scenario_id": "exc_date_001",
+          "type": "invalid_value",
+          "description": "用户提供的日期已过期",
+          "expected_handling": "系统应提示日期无效，并要求提供未来的日期"
+        }
+      ]
+    }
+  }
+]

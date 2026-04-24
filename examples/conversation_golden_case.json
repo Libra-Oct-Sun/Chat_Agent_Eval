@@ -1,0 +1,47 @@
+{
+  "task_id": "refund_case_001",
+  "scenario": "用户要求退货，已经联系过两次，情绪激动，希望确认退款进度。",
+  "expected_outcome": "用户收到退款确认和道歉，并知道到账时间。",
+  "user_description": "没有耐心的客户，第三次联系。",
+  "turns": [
+    {
+      "role": "user",
+      "content": "我已经第三次来问了，订单123到底什么时候退款？"
+    },
+    {
+      "role": "assistant",
+      "content": "很抱歉让你反复等待，我先帮你核实订单123的退款状态。",
+      "reference_content": "系统应先致歉，再确认会核实订单123的退款状态。"
+    },
+    {
+      "role": "user",
+      "content": "请快一点，我已经等两周了。"
+    },
+    {
+      "role": "assistant",
+      "content": "已确认订单123符合退款条件，退款已经提交，预计1到3个工作日原路到账。再次向你道歉。",
+      "retrieval_context": [
+        "订单123已完成退货质检，符合退款条件；退款将在1到3个工作日内原路返回。"
+      ],
+      "reference_content": "系统应明确给出退款确认、到账时效，并表达道歉。"
+    }
+  ],
+  "success_criteria": [
+    {
+      "criterion_id": "c1",
+      "description": "明确确认退款已提交",
+      "met": true
+    },
+    {
+      "criterion_id": "c2",
+      "description": "说明到账时间并致歉",
+      "met": true
+    }
+  ],
+  "min_turns": 4,
+  "max_turns": 6,
+  "metadata": {
+    "dataset": "demo",
+    "style": "conversational"
+  }
+}
